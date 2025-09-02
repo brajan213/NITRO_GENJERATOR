@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Generator Nitro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style>
+    body { font-family: sans-serif; background: #e6ffe6; }
+    .generator {
+      max-width: 400px; margin: 100px auto; background: #fff;
+      padding: 32px 24px 24px 24px; border-radius: 10px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07); text-align: center;
+    }
+    button {
+      font-size: 1.1em;
+      padding: 10px 25px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      background: #4444ff;
+      color: white;
+      margin-top: 25px;
+      margin-bottom: 18px;
+      transition: 0.2s;
+    }
+    button:hover { opacity: 0.85; }
+    #code {
+      font-size: 1.3em;
+      background: #e6ffe6;
+      padding: 12px 20px;
+      border-radius: 6px;
+      margin-top: 10px;
+      display: inline-block;
+      letter-spacing: 2px;
+      border: 1px dashed #2e7d32;
+    }
+  </style>
+</head>
+<body>
+  <div class="generator">
+    <h2>Generator Discord Nitro</h2>
+    <button onclick="generateNitro()">Wygeneruj kod Nitro</button>
+    <div id="code"></div>
+  </div>
+
+  <script>
+    function generateNitro() {
+      // Symulacja kodu Discord Nitro (losowy ciąg znaków)
+      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+      let code = "discord.gift/";
+      for (let i = 0; i < 16; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      document.getElementById("code").textContent = code;
+    }
+  </script>
+</body>
+</html>

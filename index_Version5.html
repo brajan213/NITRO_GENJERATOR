@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Brama Hasła</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style>
+    body { font-family: sans-serif; background: #f4f4f4; }
+    .gate {
+      max-width: 350px; margin: 100px auto; background: #fff;
+      padding: 32px 24px 24px 24px; border-radius: 10px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.05); text-align: center;
+    }
+    input, button { margin: 8px; }
+    button { padding: 7px 20px; border-radius: 5px; border: none; cursor: pointer; }
+    button[type="button"] { background: #f44336; color: white; }
+    button[type="submit"] { background: #4444ff; color: white; }
+  </style>
+</head>
+<body>
+  <div class="gate">
+    <form id="passwordForm">
+      <label for="password">Podaj hasło aby skorzystać:</label><br>
+      <input type="password" id="password" autocomplete="off" /><br>
+      <button type="submit">Zatwierdź</button>
+      <button type="button" id="noPassword">Nie znam hasła</button>
+    </form>
+  </div>
+
+  <script>
+    const CORRECT_PASSWORD = "freenitro";
+    document.getElementById("noPassword").onclick = () => {
+      window.location.href = "https://google.com";
+    };
+    document.getElementById("passwordForm").onsubmit = function(e) {
+      e.preventDefault();
+      const input = document.getElementById("password").value;
+      if (input === CORRECT_PASSWORD) {
+        window.location.href = "generator.html";
+      } else {
+        window.location.href = "https://google.com";
+      }
+    };
+  </script>
+</body>
+</html>
